@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chi tiết sản phẩm</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <h1>Chi tiết sản phẩm</h1>
+
+  <p><strong>ID:</strong> <%= product.id %></p>
+  <p><strong>Tên sản phẩm:</strong> <%= product.name %></p>
+  <p><strong>Giá:</strong> <%= product.price %></p>
+  <p><strong>Số lượng:</strong> <%= product.unit_in_stock %></p>
+
+  <p><strong>Hình ảnh:</strong></p>
+  <% if (product.url_image) { %>
+    <img src="<%= product.url_image %>" alt="product image" width="200">
+  <% } else { %>
+    <p>Không có ảnh</p>
+  <% } %>
+
+  <br><br>
+  <a href="/">Quay lại danh sách</a>
+</body>
+</html>

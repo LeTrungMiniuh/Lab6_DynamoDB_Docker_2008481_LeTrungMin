@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sửa sản phẩm</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <h1>Sửa sản phẩm</h1>
+
+  <% if (error) { %>
+    <p class="error-message"><%= error %></p>
+  <% } %>
+
+  <form action="/products/edit/<%= product.id %>" method="POST" enctype="multipart/form-data">
+    <div>
+      <label>Tên sản phẩm:</label>
+      <input type="text" name="name" value="<%= product.name %>" required>
+    </div>
+
+    <div>
+      <label>Giá:</label>
+      <input type="number" name="price" value="<%= product.price %>" required>
+    </div>
+
+    <div>
+      <label>Số lượng:</label>
+      <input type="number" name="unit_in_stock" value="<%= product.unit_in_stock %>" required>
+    </div>
+
+    <div>
+      <label>Ảnh hiện tại:</label><br>
+      <% if (product.url_image) { %>
+        <img src="<%= product.url_image %>" alt="product image" width="120">
+      <% } else { %>
+        <p>Không có ảnh</p>
+      <% } %>
+    </div>
+
+    <div>
+      <label>Chọn ảnh mới:</label>
+      <input type="file" name="url_image" accept="image/*">
+    </div>
+
+    <button type="submit">Cập nhật</button>
+  </form>
+
+  <br>
+  <a href="/">Quay lại danh sách</a>
+</body>
+</html>

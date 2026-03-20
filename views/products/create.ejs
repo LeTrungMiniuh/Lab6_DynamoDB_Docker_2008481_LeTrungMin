@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thêm sản phẩm</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <h1>Thêm sản phẩm</h1>
+
+  <% if (error) { %>
+    <p class="error-message"><%= error %></p>
+  <% } %>
+
+  <form action="/products/create" method="POST" enctype="multipart/form-data">
+    <div>
+      <label>Tên sản phẩm:</label>
+      <input type="text" name="name" value="<%= oldData.name || '' %>" required>
+    </div>
+
+    <div>
+      <label>Giá:</label>
+      <input type="number" name="price" value="<%= oldData.price || '' %>" required>
+    </div>
+
+    <div>
+      <label>Số lượng:</label>
+      <input type="number" name="unit_in_stock" value="<%= oldData.unit_in_stock || '' %>" required>
+    </div>
+
+    <div>
+      <label>Hình ảnh:</label>
+      <input type="file" name="url_image" accept="image/*">
+    </div>
+
+    <button type="submit">Lưu sản phẩm</button>
+  </form>
+
+  <br>
+  <a href="/">Quay lại danh sách</a>
+</body>
+</html>
